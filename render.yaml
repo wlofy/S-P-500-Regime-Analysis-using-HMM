@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: hmm-sp500-backend
+    runtime: docker
+    plan: free
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    envVars:
+      - key: FRED_API_KEY
+        sync: false
+      - key: DEBUG
+        value: "False"
+      - key: HMM_N_STATES
+        value: "3"
+      - key: HMM_RANDOM_STATE
+        value: "42"
+      - key: INITIAL_CAPITAL
+        value: "10000.0"
+      - key: RISK_FREE_RATE
+        value: "0.04"
+      - key: TRADING_COST_BPS
+        value: "2.0"
